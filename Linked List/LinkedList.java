@@ -167,6 +167,85 @@ public class LinkedList {
         return;
     }
 
+    // Check Palindrome in LL
+    // Step - 1 Find Mid Value
+    public Node findMid(Node head) {
+        Node slow = head;
+        Node fast = head;
+        while(fast != null && fast.next != null) {
+            slow = slow.next // +1;
+            fast = fast.next.next // +2
+        }
+        return slow;
+    }
+
+    public boolean checkPalindrom() {
+        if(head == null || head.next != null) {
+            return true;
+        }
+        // step - 1
+        Node midNode = findMid(head);
+        // step - 2
+        Node prev = null;
+        Node curr = midNode;
+        Node next;
+        while(curr != null) {
+            next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+        Node right = prev;
+        Node left = head;
+        while(right != null) {
+            if(left.data != right.data) {
+                return false;
+            }
+            left = left.next;
+            right = right.next;
+        }
+        return true;
+    }
+
+    // Cyclic Linked List
+    public boolean isCycle() {
+        Node slow = head;
+        Node fast = head;
+
+        while(fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+            if(slow == fast) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // Remove Cycle
+    public static void removeCycle() {
+        Node slow = head;
+        Node fast = head;
+        while(fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+            if(fast == slow) {
+                cycle = true;
+                break;
+            }
+        }
+        if(cycle == false) {
+            return;
+        }
+        slow = head;
+        Node prev = null;
+        while(slow != fast) {
+            prev = fast;
+            slow = slow.next;
+            fast = fast.next;
+        }
+        prev.next = null;
+    }
     public static void main(String args[]) {
         LinkedList ll = new LinkedList();
         ll.addFirst(1);
