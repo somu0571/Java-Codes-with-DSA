@@ -1,4 +1,4 @@
-public class LinkedList {
+public class LinkedLists {
     public static class Node {
         int data;
         Node next;
