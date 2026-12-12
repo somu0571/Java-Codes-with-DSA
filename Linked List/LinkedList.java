@@ -79,6 +79,94 @@ public class LinkedList {
         return data;
     }
 
+    // Remove Last
+    public int removeLast() {
+        if (size == 0) {
+            return -1;
+        }
+        if (size == 1) {
+            int data = head.data;
+            head = tail = null;
+            size--;
+            return data;
+        }
+        Node prev = head;
+        for (int i = 0; i < size - 2; i++) {
+            prev = prev.next;
+        }
+        int data = tail.data;
+        tail = prev;
+        tail.next = null;
+        size--;
+        return data;
+    }
+
+    public int itrSearch(int key) { // iterative search
+        Node temp = head;
+        int i = 0;
+        while (temp != null) {
+            if (temp.data == key) {
+                return i;
+            }
+            temp = temp.next;
+            i++;
+        }
+        return -1;
+    }
+
+    public int helper(Node head, int key) { // recursive helper
+        if (head == null) {
+            return -1;
+        }
+        if (head.data == key) {
+            return 0;
+        }
+        return helper(head.next, key);
+    }
+
+    public int recSearch(int key) { // recursive search
+        return helper(head, key);
+    }
+
+    public void reverse() {
+        Node prev = null;
+        Node curr = tail = head;
+        Node next;
+        while (curr != null) {
+            next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+        head = prev;
+    }
+
+    public void deleteNthfromEnd(int n) {
+        // calculate size
+        int sz = 0;
+        Node temp = head;
+        while(temp != null) {
+            temp = temp.next;
+            sz++;
+        }
+
+        if(n == sz) {
+            head = head.next;
+            return;
+        }
+
+        // sz-n
+        int i = 1;
+        int iToFind = sz-n;
+        Node prev = head;
+        while(i < iTofind) {
+            prev = prev.next;
+            i++;
+        }
+        prev.next = prev.next.next;
+        return;
+    }
+
     public static void main(String args[]) {
         LinkedList ll = new LinkedList();
         ll.addFirst(1);
@@ -90,5 +178,15 @@ public class LinkedList {
         System.out.println(ll.removeFirst());
         ll.printLL();
         System.out.println(size);
+        System.out.println(ll.removeLast());
+        ll.printLL();
+        System.out.println(size);
+        System.out.println(ll.itrSearch(2));
+        System.out.println(ll.itrSearch(9));
+        System.out.println(ll.recSearch(2));
+        System.out.println(ll.recSearch(9));
+        ll.reverse();
+        ll.printLL();
+        ll.deleteNthfromEnd(3);
     }
 }
