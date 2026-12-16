@@ -70,8 +70,14 @@ public class LinkedLists {
 
     // Remove First
     public int removeFirst() {
-        if (head == null) {
+        if (size == 0) {
             return -1;
+        }
+        if (size == 1) {
+            int data = head.data;
+            head = tail = null;
+            size = 0;
+            return data;
         }
         int data = head.data;
         head = head.next;
@@ -87,7 +93,7 @@ public class LinkedLists {
         if (size == 1) {
             int data = head.data;
             head = tail = null;
-            size--;
+            size = 0;
             return data;
         }
         Node prev = head;
@@ -101,7 +107,8 @@ public class LinkedLists {
         return data;
     }
 
-    public int itrSearch(int key) { // iterative search
+    // Iterative Search
+    public int itrSearch(int key) {
         Node temp = head;
         int i = 0;
         while (temp != null) {
@@ -114,20 +121,27 @@ public class LinkedLists {
         return -1;
     }
 
-    public int helper(Node head, int key) { // recursive helper
+    // Recursive Search Helper
+    public int helper(Node head, int key) {
         if (head == null) {
             return -1;
         }
         if (head.data == key) {
             return 0;
         }
-        return helper(head.next, key);
+        int idx = helper(head.next, key);
+        if (idx == -1) {
+            return -1;
+        }
+        return idx + 1;
     }
 
-    public int recSearch(int key) { // recursive search
+    // Recursive Search
+    public int recSearch(int key) {
         return helper(head, key);
     }
 
+    // Reverse LL
     public void reverse() {
         Node prev = null;
         Node curr = tail = head;
@@ -141,64 +155,64 @@ public class LinkedLists {
         head = prev;
     }
 
+    // Delete Nth Node from End
     public void deleteNthfromEnd(int n) {
-        // calculate size
         int sz = 0;
         Node temp = head;
-        while(temp != null) {
+        while (temp != null) {
             temp = temp.next;
             sz++;
         }
 
-        if(n == sz) {
+        if (n == sz) {
             head = head.next;
+            size--;
             return;
         }
 
-        // sz-n
         int i = 1;
-        int iToFind = sz-n;
+        int iToFind = sz - n;
         Node prev = head;
-        while(i < iTofind) {
+        while (i < iToFind) {
             prev = prev.next;
             i++;
         }
         prev.next = prev.next.next;
-        return;
+        size--;
     }
 
-    // Check Palindrome in LL
-    // Step - 1 Find Mid Value
+    // Find Mid Node (for Palindrome)
     public Node findMid(Node head) {
         Node slow = head;
         Node fast = head;
-        while(fast != null && fast.next != null) {
-            slow = slow.next // +1;
-            fast = fast.next.next // +2
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
         }
         return slow;
     }
 
+    // Check Palindrome in LL
     public boolean checkPalindrom() {
-        if(head == null || head.next != null) {
+        if (head == null || head.next == null) {
             return true;
         }
-        // step - 1
         Node midNode = findMid(head);
-        // step - 2
+
         Node prev = null;
         Node curr = midNode;
         Node next;
-        while(curr != null) {
+        while (curr != null) {
             next = curr.next;
             curr.next = prev;
             prev = curr;
             curr = next;
         }
+
         Node right = prev;
         Node left = head;
-        while(right != null) {
-            if(left.data != right.data) {
+        while (right != null) {
+            if (left.data != right.data) {
                 return false;
             }
             left = left.next;
@@ -207,47 +221,106 @@ public class LinkedLists {
         return true;
     }
 
-    // Cyclic Linked List
+    // Detect Cycle in LL
     public boolean isCycle() {
         Node slow = head;
         Node fast = head;
 
-        while(fast != null && fast.next != null) {
+        while (fast != null && fast.next != null) {
             slow = slow.next;
             fast = fast.next.next;
-            if(slow == fast) {
+            if (slow == fast) {
                 return true;
             }
         }
         return false;
     }
 
-    // Remove Cycle
+    // Remove Cycle in LL
     public static void removeCycle() {
         Node slow = head;
         Node fast = head;
-        while(fast != null && fast.next != null) {
+        boolean cycle = false;
+
+        while (fast != null && fast.next != null) {
             slow = slow.next;
             fast = fast.next.next;
-            if(fast == slow) {
+            if (fast == slow) {
                 cycle = true;
                 break;
             }
         }
-        if(cycle == false) {
+        if (!cycle) {
             return;
         }
+
         slow = head;
         Node prev = null;
-        while(slow != fast) {
+        while (slow != fast) {
             prev = fast;
             slow = slow.next;
             fast = fast.next;
         }
         prev.next = null;
     }
+
+    // Get Mid Node (for Merge Sort)
+    private Node getMid(Node head) {
+        Node slow = head;
+        Node fast = head.next;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        return slow;
+    }
+
+    // Merge Two Sorted LLs
+    private Node merge(Node head1, Node head2) {
+        Node mergedLL = new Node(-1);
+        Node temp = mergedLL;
+
+        while (head1 != null && head2 != null) {
+            if (head1.data <= head2.data) {
+                temp.next = head1;
+                head1 = head1.next;
+                temp = temp.next;
+            } else {
+                temp.next = head2;
+                head2 = head2.next;
+                temp = temp.next;
+            }
+        }
+        while (head1 != null) {
+            temp.next = head1;
+            head1 = head1.next;
+            temp = temp.next;
+        }
+        while (head2 != null) {
+            temp.next = head2;
+            head2 = head2.next;
+            temp = temp.next;
+        }
+
+        return mergedLL.next;
+    }
+
+    // Merge Sort in LL
+    public Node mergeSort(Node head) {
+        if (head == null || head.next == null) {
+            return head;
+        }
+        Node mid = getMid(head);
+        Node rightHead = mid.next;
+        mid.next = null;
+        Node newLeft = mergeSort(head);
+        Node newRight = mergeSort(rightHead);
+
+        return merge(newLeft, newRight);
+    }
+
     public static void main(String args[]) {
-        LinkedList ll = new LinkedList();
+        LinkedLists ll = new LinkedLists();
         ll.addFirst(1);
         ll.addFirst(2);
         ll.addMiddle(1, 0);
@@ -267,5 +340,6 @@ public class LinkedLists {
         ll.reverse();
         ll.printLL();
         ll.deleteNthfromEnd(3);
+        ll.printLL();
     }
 }
