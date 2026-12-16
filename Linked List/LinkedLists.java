@@ -305,6 +305,42 @@ public class LinkedLists {
         return mergedLL.next;
     }
 
+    // Zig Zag of LL
+    public void zigZag() {
+        // step - 1; find mid
+        if(head == null || head.next == null) {
+            return;
+        }
+        Node slow = head;
+        Node fast = head;
+        while(fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        // step - 2 reverse of 2nd half of LL
+        Node prev = null;
+        Node curr = slow.next;
+        slow.next = null;
+        Node next;
+        while(curr != null) {
+            next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+        // step - 3 zig zag format
+        Node right = prev;
+        Node left = head;
+        while(right != null && left != null) {
+            Node nextL = left.next;
+            left.next = right;
+            Node nextR = right.next;
+            right.next = left;
+            right = nextR;
+            left = nextL;
+        }
+    }
+
     // Merge Sort in LL
     public Node mergeSort(Node head) {
         if (head == null || head.next == null) {
