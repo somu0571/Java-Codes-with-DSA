@@ -80,6 +80,20 @@ public class DoubleLL {
         return val;
     }
 
+    public void reverse() {
+        Node curr = head;
+        Node prev = null;
+        Node next;
+        while(curr != null) {
+            next = curr.next;
+            curr.next = prev;
+            curr.prev = next;
+            prev = curr;
+            curr = next;
+        }
+        head = prev;
+    }
+
     // print
     public void print() {
         Node temp = head;
@@ -96,6 +110,8 @@ public class DoubleLL {
         dll.addFirst(3);
         dll.addFirst(4);
         dll.addLast(10);
+        dll.print();
+        dll.reverse();
         dll.print();
     }
 }
